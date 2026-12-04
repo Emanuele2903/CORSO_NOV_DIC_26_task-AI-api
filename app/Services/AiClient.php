@@ -89,6 +89,16 @@ class AiClient
             Log::warning('AI: risposta troncata per limite di token');
         }
 
+        // Token usati da questa richiesta (in ingresso, in uscita, totale).
+        Log::debug('AI: token usati', $response->json('usage', []));
+
+        // Limiti rimasti, dagli header che Groq manda con ogni risposta.
+        Log::debug('AI: limiti Groq', [
+            'token rimasti al minuto' => $response->header('x-ratelimit-remaining-tokens'),
+            'richieste rimaste oggi' => $response->header('x-ratelimit-remaining-requests'),
+            'azzeramento token tra' => $response->header('x-ratelimit-reset-tokens'),
+        ]);
+
         return $response;
     }
 
