@@ -26,24 +26,8 @@ jobs:
 
       - name: Prepara il file .env
         run: |
-            if [ -f .env.example ]; then
-            cp .env.example .env
-          else
-            cat << 'EOF' > .env
-          APP_NAME=Laravel
-          APP_ENV=testing
-          APP_KEY=
-          APP_DEBUG=true
-
-          DB_CONNECTION=mariadb
-          DB_HOST=127.0.0.1
-           DB_PORT=3306
-           DB_DATABASE=tasks
-           DB_USERNAME=root
-           DB_PASSWORD=root
-           EOF
-           fi
-           php artisan key:generate --force
+          cp .env.example .env
+          php artisan key:generate
 
       - name: Esegui i test
         run: php artisan test
